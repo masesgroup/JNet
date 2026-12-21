@@ -6,91 +6,91 @@ Median of the per-run BenchmarkDotNet Mean across all CI matrix cells (OS, .NET 
 
 ## JVM object creation
 
-| Benchmark | arm64 (Neoverse-N2, or model not reported)<br><sub>87 runs</sub> | AMD EPYC 9V74<br><sub>25 runs</sub> | AMD EPYC 7763<br><sub>26 runs</sub> | Intel Xeon 6975P-C<br><sub>20 runs</sub> | AMD EPYC 9V45<br><sub>8 runs</sub> | Allocated |
-|---|---:|---:|---:|---:|---:|---:|
-| `NewEmpty` | 798.2 ns | 655.2 ns | 897.0 ns | 522.1 ns | 484.0 ns | 368 B |
-| `NewWithSignature` | 796.8 ns | 659.9 ns | 899.6 ns | 521.9 ns | 480.7 ns | 368 B |
-| `DeclaredNewEmpty` | 798.4 ns | 658.2 ns | 903.7 ns | 519.6 ns | 475.4 ns | 368 B |
+| Benchmark | arm64 (Neoverse-N2, or model not reported)<br><sub>70 runs</sub> | AMD EPYC 7763<br><sub>30 runs</sub> | arm64 Neoverse-V3<br><sub>18 runs</sub> | AMD EPYC 9V74<br><sub>17 runs</sub> | Intel Xeon 6975P-C<br><sub>15 runs</sub> | AMD EPYC 9V45<br><sub>14 runs</sub> | Intel Xeon Platinum 8573C<br><sub>10 runs</sub> | Allocated |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `NewEmpty` | 793.9 ns | 891.3 ns | 714.0 ns | 653.0 ns | 520.7 ns | 432.3 ns | 796.4 ns | 368 B |
+| `NewWithSignature` | 798.3 ns | 890.8 ns | 711.1 ns | 645.6 ns | 521.7 ns | 448.0 ns | 803.4 ns | 368 B |
+| `DeclaredNewEmpty` | 794.3 ns | 899.6 ns | 718.2 ns | 650.2 ns | 519.2 ns | 444.7 ns | 800.8 ns | 368 B |
 
 ## Field access
 
-| Benchmark | arm64 (Neoverse-N2, or model not reported)<br><sub>87 runs</sub> | AMD EPYC 9V74<br><sub>25 runs</sub> | AMD EPYC 7763<br><sub>26 runs</sub> | Intel Xeon 6975P-C<br><sub>20 runs</sub> | AMD EPYC 9V45<br><sub>8 runs</sub> | Allocated |
-|---|---:|---:|---:|---:|---:|---:|
-| `GetInstanceIntField` | 66.01 ns | 54.20 ns | 73.91 ns | 33.39 ns | 37.79 ns | 24 B |
-| `SetInstanceIntField` | 95.15 ns | 62.03 ns | 82.33 ns | 40.52 ns | 45.31 ns | 24 B |
-| `GetInstanceStringField` | 83.99 ns | 53.97 ns | 72.48 ns | 35.76 ns | 38.67 ns | 0 B |
-| `SetInstanceStringField` | 536.74 ns | 407.94 ns | 577.59 ns | 306.38 ns | 306.77 ns | 248 B |
-| `GetStaticIntField` | 94.78 ns | 59.34 ns | 81.92 ns | 39.64 ns | 43.48 ns | 24 B |
-| `SetStaticIntField` | 95.67 ns | 61.36 ns | 80.80 ns | 40.94 ns | 44.40 ns | 24 B |
-| `GetStaticStringField` | 82.72 ns | 51.63 ns | 70.54 ns | 33.29 ns | 36.33 ns | 0 B |
-| `SetStaticStringField` | 532.30 ns | 386.07 ns | 566.61 ns | 309.01 ns | 301.18 ns | 248 B |
-| `GetInstanceIntFieldGeneric` | 76.48 ns | 51.28 ns | 73.11 ns | 32.74 ns | 36.53 ns | 0 B |
+| Benchmark | arm64 (Neoverse-N2, or model not reported)<br><sub>70 runs</sub> | AMD EPYC 7763<br><sub>30 runs</sub> | arm64 Neoverse-V3<br><sub>18 runs</sub> | AMD EPYC 9V74<br><sub>17 runs</sub> | Intel Xeon 6975P-C<br><sub>15 runs</sub> | AMD EPYC 9V45<br><sub>14 runs</sub> | Intel Xeon Platinum 8573C<br><sub>10 runs</sub> | Allocated |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `GetInstanceIntField` | 64.53 ns | 73.39 ns | 56.90 ns | 49.61 ns | 33.07 ns | 29.81 ns | 66.93 ns | 24 B |
+| `SetInstanceIntField` | 91.26 ns | 80.34 ns | 78.99 ns | 60.12 ns | 40.30 ns | 34.78 ns | 75.63 ns | 24 B |
+| `GetInstanceStringField` | 81.58 ns | 72.04 ns | 70.27 ns | 52.01 ns | 36.38 ns | 31.04 ns | 62.32 ns | 0 B |
+| `SetInstanceStringField` | 536.17 ns | 574.68 ns | 467.14 ns | 395.50 ns | 315.47 ns | 256.23 ns | 517.37 ns | 248 B |
+| `GetStaticIntField` | 91.33 ns | 79.96 ns | 79.84 ns | 60.15 ns | 38.24 ns | 37.19 ns | 73.99 ns | 24 B |
+| `SetStaticIntField` | 93.91 ns | 79.46 ns | 78.42 ns | 58.20 ns | 40.35 ns | 36.11 ns | 78.56 ns | 24 B |
+| `GetStaticStringField` | 79.90 ns | 68.84 ns | 70.94 ns | 51.26 ns | 33.92 ns | 37.25 ns | 60.47 ns | 0 B |
+| `SetStaticStringField` | 530.32 ns | 556.00 ns | 473.00 ns | 388.54 ns | 316.20 ns | 253.50 ns | 531.69 ns | 248 B |
+| `GetInstanceIntFieldGeneric` | 74.72 ns | 72.30 ns | 63.01 ns | 50.32 ns | 36.93 ns | 29.29 ns | 59.93 ns | 0 B |
 
 ## Method invocation
 
-| Benchmark | arm64 (Neoverse-N2, or model not reported)<br><sub>87 runs</sub> | AMD EPYC 9V74<br><sub>25 runs</sub> | AMD EPYC 7763<br><sub>26 runs</sub> | Intel Xeon 6975P-C<br><sub>20 runs</sub> | AMD EPYC 9V45<br><sub>8 runs</sub> | Allocated |
-|---|---:|---:|---:|---:|---:|---:|
-| `InvokeStaticEmpty` | 148.0 ns | 109.5 ns | 136.4 ns | 72.27 ns | 73.02 ns | 0 B |
-| `InvokeStaticEmptyWithSignature` | 150.6 ns | 115.1 ns | 145.2 ns | 71.48 ns | 80.25 ns | 0 B |
-| `InvokeStaticWithFeedback` | 513.5 ns | 384.9 ns | 547.1 ns | 264.51 ns | 261.63 ns | 248 B |
-| `InvokeInstanceEmpty` | 154.2 ns | 113.3 ns | 144.2 ns | 74.09 ns | 72.20 ns | 0 B |
-| `InvokeInstanceWithFeedback` | 517.1 ns | 391.4 ns | 555.2 ns | 270.19 ns | 254.86 ns | 248 B |
+| Benchmark | arm64 (Neoverse-N2, or model not reported)<br><sub>70 runs</sub> | AMD EPYC 7763<br><sub>30 runs</sub> | arm64 Neoverse-V3<br><sub>18 runs</sub> | AMD EPYC 9V74<br><sub>17 runs</sub> | Intel Xeon 6975P-C<br><sub>15 runs</sub> | AMD EPYC 9V45<br><sub>14 runs</sub> | Intel Xeon Platinum 8573C<br><sub>10 runs</sub> | Allocated |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `InvokeStaticEmpty` | 146.6 ns | 138.6 ns | 113.8 ns | 102.4 ns | 74.68 ns | 66.21 ns | 114.2 ns | 0 B |
+| `InvokeStaticEmptyWithSignature` | 149.1 ns | 142.7 ns | 115.3 ns | 109.3 ns | 73.04 ns | 67.35 ns | 118.3 ns | 0 B |
+| `InvokeStaticWithFeedback` | 513.2 ns | 540.6 ns | 397.3 ns | 370.4 ns | 264.22 ns | 219.01 ns | 456.2 ns | 248 B |
+| `InvokeInstanceEmpty` | 151.8 ns | 142.4 ns | 111.5 ns | 108.7 ns | 74.96 ns | 66.31 ns | 118.9 ns | 0 B |
+| `InvokeInstanceWithFeedback` | 515.4 ns | 555.8 ns | 395.3 ns | 383.2 ns | 276.19 ns | 225.12 ns | 471.5 ns | 248 B |
 
 ## Array and varargs invocation
 
-| Benchmark | arm64 (Neoverse-N2, or model not reported)<br><sub>87 runs</sub> | AMD EPYC 9V74<br><sub>25 runs</sub> | AMD EPYC 7763<br><sub>26 runs</sub> | Intel Xeon 6975P-C<br><sub>20 runs</sub> | AMD EPYC 9V45<br><sub>8 runs</sub> | Allocated |
-|---|---:|---:|---:|---:|---:|---:|
-| `InvokeIntParam` (10) | 502.7 ns | 388.5 ns | 547.1 ns | 263.1 ns | 252.6 ns | 248 B |
-| `InvokeIntParam` (1000) | 504.6 ns | 390.2 ns | 546.3 ns | 263.5 ns | 259.2 ns | 248 B |
-| `InvokeIntParam` (10000) | 502.8 ns | 382.5 ns | 546.9 ns | 261.8 ns | 257.1 ns | 248 B |
-| `InvokeIntArrayFixed` (10) | 814.1 ns | 715.0 ns | 1,003.6 ns | 469.1 ns | 533.0 ns | 344 B |
-| `InvokeIntArrayFixed` (1000) | 1,516.6 ns | 1,458.2 ns | 1,718.0 ns | 1,099.9 ns | 967.0 ns | 344 B |
-| `InvokeIntArrayFixed` (10000) | 6,191.0 ns | 5,969.1 ns | 7,867.6 ns | 7,717.7 ns | 4,502.7 ns | 344 B |
-| `InvokeVarArgsWholeArray` (10) | 814.8 ns | 717.9 ns | 1,003.9 ns | 464.1 ns | 525.3 ns | 344 B |
-| `InvokeVarArgsWholeArray` (1000) | 1,516.0 ns | 1,444.8 ns | 1,704.0 ns | 1,102.3 ns | 959.5 ns | 344 B |
-| `InvokeVarArgsWholeArray` (10000) | 6,180.2 ns | 5,981.8 ns | 7,845.7 ns | 7,714.5 ns | 4,532.0 ns | 344 B |
-| `InvokeStringArrayFixed` (10) | 4,120.0 ns | 3,100.2 ns | 4,277.0 ns | 2,605.9 ns | 2,431.7 ns | 1968 B |
-| `InvokeStringArrayFixed` (1000) | 297,538.4 ns | 201,992.1 ns | 282,562.9 ns | 181,950.7 ns | 161,631.9 ns | 160368 B |
-| `InvokeStringArrayFixed` (10000) | 3,287,956.0 ns | 2,566,079.9 ns | 3,534,244.2 ns | 2,074,663.4 ns | 1,971,510.5 ns | 1600436 B |
-| `InvokeVarArgsSpreadElements` (10) | 5,406.1 ns | 4,170.5 ns | 6,743.7 ns | 4,798.3 ns | 3,051.0 ns | 2584 B |
-| `InvokeVarArgsSpreadElements` (1000) | 455,753.2 ns | 326,821.9 ns | 563,182.1 ns | 424,463.2 ns | 243,437.3 ns | 232264 B |
-| `InvokeVarArgsSpreadElements` (10000) | 4,964,109.6 ns | 3,838,632.5 ns | 6,603,492.4 ns | 4,502,293.9 ns | 2,787,173.6 ns | 2320332 B |
-| `InvokeIntArrayFixedSegment` (10) | 810.1 ns | 718.6 ns | 996.8 ns | 470.2 ns | 521.4 ns | 344 B |
-| `InvokeIntArrayFixedSegment` (1000) | 1,180.9 ns | 1,066.1 ns | 1,304.5 ns | 713.9 ns | 766.7 ns | 344 B |
-| `InvokeIntArrayFixedSegment` (10000) | 3,504.1 ns | 3,433.5 ns | 4,385.0 ns | 3,878.6 ns | 2,578.8 ns | 344 B |
-| `InvokeIntArrayFixedSlicedCopy` (10) | 813.4 ns | 712.9 ns | 1,005.9 ns | 472.5 ns | 516.1 ns | 344 B |
-| `InvokeIntArrayFixedSlicedCopy` (1000) | 1,182.3 ns | 1,086.9 ns | 1,302.6 ns | 718.5 ns | 771.4 ns | 344 B |
-| `InvokeIntArrayFixedSlicedCopy` (10000) | 3,512.3 ns | 3,449.0 ns | 4,393.4 ns | 3,894.7 ns | 2,583.6 ns | 344 B |
-| `InvokeIntArrayFixedSegmentFull` (10) | 811.6 ns | 714.2 ns | 999.8 ns | 463.2 ns | 519.6 ns | 344 B |
-| `InvokeIntArrayFixedSegmentFull` (1000) | 1,506.2 ns | 1,438.8 ns | 1,700.3 ns | 1,098.2 ns | 966.7 ns | 344 B |
-| `InvokeIntArrayFixedSegmentFull` (10000) | 6,147.3 ns | 5,995.4 ns | 7,904.8 ns | 7,735.9 ns | 4,560.9 ns | 344 B |
+| Benchmark | arm64 (Neoverse-N2, or model not reported)<br><sub>70 runs</sub> | AMD EPYC 7763<br><sub>30 runs</sub> | arm64 Neoverse-V3<br><sub>18 runs</sub> | AMD EPYC 9V74<br><sub>17 runs</sub> | Intel Xeon 6975P-C<br><sub>15 runs</sub> | AMD EPYC 9V45<br><sub>14 runs</sub> | Intel Xeon Platinum 8573C<br><sub>10 runs</sub> | Allocated |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `InvokeIntParam` (10) | 497.5 ns | 543.3 ns | 385.0 ns | 373.9 ns | 265.5 ns | 219.3 ns | 469.1 ns | 248 B |
+| `InvokeIntParam` (1000) | 499.1 ns | 538.5 ns | 384.9 ns | 369.5 ns | 267.9 ns | 214.2 ns | 479.7 ns | 248 B |
+| `InvokeIntParam` (10000) | 498.5 ns | 545.4 ns | 389.9 ns | 377.3 ns | 266.8 ns | 215.2 ns | 466.7 ns | 248 B |
+| `InvokeIntArrayFixed` (10) | 812.8 ns | 997.0 ns | 648.7 ns | 705.5 ns | 473.1 ns | 451.7 ns | 787.5 ns | 344 B |
+| `InvokeIntArrayFixed` (1000) | 1,516.7 ns | 1,729.5 ns | 1,269.0 ns | 1,426.5 ns | 1,115.4 ns | 912.3 ns | 1,594.0 ns | 344 B |
+| `InvokeIntArrayFixed` (10000) | 6,187.7 ns | 7,820.8 ns | 5,290.4 ns | 5,966.8 ns | 7,686.3 ns | 4,473.5 ns | 9,008.3 ns | 344 B |
+| `InvokeVarArgsWholeArray` (10) | 817.0 ns | 1,001.3 ns | 654.2 ns | 690.5 ns | 470.3 ns | 450.0 ns | 781.2 ns | 344 B |
+| `InvokeVarArgsWholeArray` (1000) | 1,521.8 ns | 1,731.3 ns | 1,265.2 ns | 1,441.6 ns | 1,117.6 ns | 907.5 ns | 1,604.7 ns | 344 B |
+| `InvokeVarArgsWholeArray` (10000) | 6,197.6 ns | 7,876.4 ns | 5,267.1 ns | 5,953.9 ns | 7,698.7 ns | 4,461.8 ns | 8,988.5 ns | 344 B |
+| `InvokeStringArrayFixed` (10) | 4,125.0 ns | 4,288.1 ns | 3,424.2 ns | 2,994.9 ns | 2,604.4 ns | 2,220.6 ns | 3,982.1 ns | 1968 B |
+| `InvokeStringArrayFixed` (1000) | 295,807.5 ns | 277,474.0 ns | 253,046.8 ns | 190,473.1 ns | 189,079.9 ns | 147,671.9 ns | 296,467.1 ns | 160368 B |
+| `InvokeStringArrayFixed` (10000) | 3,266,216.0 ns | 3,529,328.6 ns | 2,702,339.3 ns | 2,431,469.8 ns | 2,084,446.9 ns | 1,937,791.2 ns | 3,113,318.0 ns | 1600436 B |
+| `InvokeVarArgsSpreadElements` (10) | 5,394.4 ns | 6,703.8 ns | 4,618.5 ns | 4,029.1 ns | 4,759.2 ns | 2,949.0 ns | 7,064.0 ns | 2584 B |
+| `InvokeVarArgsSpreadElements` (1000) | 455,376.0 ns | 563,065.6 ns | 390,938.9 ns | 319,492.7 ns | 427,367.4 ns | 233,061.7 ns | 622,973.3 ns | 232264 B |
+| `InvokeVarArgsSpreadElements` (10000) | 4,896,391.9 ns | 6,568,043.1 ns | 4,158,886.2 ns | 3,777,737.3 ns | 4,548,905.0 ns | 2,888,754.2 ns | 6,639,165.5 ns | 2320332 B |
+| `InvokeIntArrayFixedSegment` (10) | 808.3 ns | 997.4 ns | 646.8 ns | 681.3 ns | 469.7 ns | 445.1 ns | 776.2 ns | 344 B |
+| `InvokeIntArrayFixedSegment` (1000) | 1,173.1 ns | 1,313.3 ns | 967.4 ns | 1,060.4 ns | 719.1 ns | 689.8 ns | 1,239.3 ns | 344 B |
+| `InvokeIntArrayFixedSegment` (10000) | 3,505.7 ns | 4,413.2 ns | 3,001.9 ns | 3,377.8 ns | 3,849.0 ns | 2,495.6 ns | 4,691.5 ns | 344 B |
+| `InvokeIntArrayFixedSlicedCopy` (10) | 813.6 ns | 1,002.4 ns | 644.5 ns | 686.4 ns | 468.7 ns | 454.6 ns | 775.5 ns | 344 B |
+| `InvokeIntArrayFixedSlicedCopy` (1000) | 1,179.6 ns | 1,334.3 ns | 962.9 ns | 1,071.7 ns | 719.8 ns | 712.0 ns | 1,195.4 ns | 344 B |
+| `InvokeIntArrayFixedSlicedCopy` (10000) | 3,507.4 ns | 4,419.4 ns | 3,051.2 ns | 3,398.4 ns | 3,860.3 ns | 2,548.2 ns | 4,712.6 ns | 344 B |
+| `InvokeIntArrayFixedSegmentFull` (10) | 811.2 ns | 1,000.8 ns | 647.4 ns | 689.7 ns | 473.5 ns | 450.4 ns | 800.9 ns | 344 B |
+| `InvokeIntArrayFixedSegmentFull` (1000) | 1,505.7 ns | 1,715.0 ns | 1,260.0 ns | 1,426.0 ns | 1,109.0 ns | 897.9 ns | 1,600.7 ns | 344 B |
+| `InvokeIntArrayFixedSegmentFull` (10000) | 6,172.6 ns | 7,888.3 ns | 5,253.4 ns | 5,950.4 ns | 7,651.9 ns | 4,518.9 ns | 8,917.0 ns | 344 B |
 
 ## Preallocated JVM objects
 
-| Benchmark | arm64 (Neoverse-N2, or model not reported)<br><sub>87 runs</sub> | AMD EPYC 9V74<br><sub>25 runs</sub> | AMD EPYC 7763<br><sub>26 runs</sub> | Intel Xeon 6975P-C<br><sub>20 runs</sub> | AMD EPYC 9V45<br><sub>8 runs</sub> | Allocated |
-|---|---:|---:|---:|---:|---:|---:|
-| `InvokeSingleStringPreallocated` (10) | 538.7 ns | 417.8 ns | 581.1 ns | 281.2 ns | 265.5 ns | 224 B |
-| `InvokeSingleStringPreallocated` (1000) | 539.7 ns | 419.3 ns | 583.2 ns | 286.8 ns | 262.6 ns | 224 B |
-| `InvokeSingleStringPreallocated` (10000) | 552.1 ns | 431.9 ns | 609.2 ns | 294.6 ns | 283.7 ns | 224 B |
-| `InvokeStringArrayPreallocated` (10) | 1,737.7 ns | 1,336.0 ns | 1,847.0 ns | 990.9 ns | 1,053.2 ns | 688 B |
-| `InvokeStringArrayPreallocated` (1000) | 61,694.6 ns | 32,765.3 ns | 44,044.7 ns | 33,105.0 ns | 28,305.8 ns | 32368 B |
-| `InvokeStringArrayPreallocated` (10000) | 843,920.4 ns | 527,994.1 ns | 681,468.9 ns | 538,094.6 ns | 387,450.9 ns | 320436 B |
+| Benchmark | arm64 (Neoverse-N2, or model not reported)<br><sub>70 runs</sub> | AMD EPYC 7763<br><sub>30 runs</sub> | arm64 Neoverse-V3<br><sub>18 runs</sub> | AMD EPYC 9V74<br><sub>17 runs</sub> | Intel Xeon 6975P-C<br><sub>15 runs</sub> | AMD EPYC 9V45<br><sub>14 runs</sub> | Intel Xeon Platinum 8573C<br><sub>10 runs</sub> | Allocated |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `InvokeSingleStringPreallocated` (10) | 536.3 ns | 570.5 ns | 413.1 ns | 412.3 ns | 289.4 ns | 242.9 ns | 481.1 ns | 224 B |
+| `InvokeSingleStringPreallocated` (1000) | 536.7 ns | 573.3 ns | 416.7 ns | 404.4 ns | 286.3 ns | 247.3 ns | 474.6 ns | 224 B |
+| `InvokeSingleStringPreallocated` (10000) | 548.0 ns | 610.6 ns | 430.4 ns | 419.5 ns | 298.1 ns | 246.7 ns | 499.3 ns | 224 B |
+| `InvokeStringArrayPreallocated` (10) | 1,736.7 ns | 1,818.0 ns | 1,530.0 ns | 1,325.1 ns | 1,019.2 ns | 944.6 ns | 1,585.1 ns | 688 B |
+| `InvokeStringArrayPreallocated` (1000) | 61,942.1 ns | 42,679.7 ns | 61,639.6 ns | 32,242.5 ns | 34,071.4 ns | 28,411.2 ns | 45,307.6 ns | 32368 B |
+| `InvokeStringArrayPreallocated` (10000) | 834,999.7 ns | 668,597.6 ns | 774,025.8 ns | 522,265.5 ns | 529,170.2 ns | 447,430.3 ns | 698,533.4 ns | 320436 B |
 
 ## Multi-parameter invocation
 
-| Benchmark | arm64 (Neoverse-N2, or model not reported)<br><sub>87 runs</sub> | AMD EPYC 9V74<br><sub>25 runs</sub> | AMD EPYC 7763<br><sub>26 runs</sub> | Intel Xeon 6975P-C<br><sub>20 runs</sub> | AMD EPYC 9V45<br><sub>8 runs</sub> | Allocated |
-|---|---:|---:|---:|---:|---:|---:|
-| `InvokeMultiParam` | 933.0 ns | 858.0 ns | 1.177 μs | 587.9 ns | 634.8 ns | 608 B |
+| Benchmark | arm64 (Neoverse-N2, or model not reported)<br><sub>70 runs</sub> | AMD EPYC 7763<br><sub>30 runs</sub> | arm64 Neoverse-V3<br><sub>18 runs</sub> | AMD EPYC 9V74<br><sub>17 runs</sub> | Intel Xeon 6975P-C<br><sub>15 runs</sub> | AMD EPYC 9V45<br><sub>14 runs</sub> | Intel Xeon Platinum 8573C<br><sub>10 runs</sub> | Allocated |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `InvokeMultiParam` | 933.7 ns | 1.166 μs | 743.0 ns | 832.3 ns | 587.3 ns | 529.5 ns | 935.2 ns | 608 B |
 
 ## JVM→.NET callback (sustained)
 
-| Benchmark | arm64 (Neoverse-N2, or model not reported)<br><sub>87 runs</sub> | AMD EPYC 9V74<br><sub>25 runs</sub> | AMD EPYC 7763<br><sub>26 runs</sub> | Intel Xeon 6975P-C<br><sub>20 runs</sub> | AMD EPYC 9V45<br><sub>8 runs</sub> | Allocated |
-|---|---:|---:|---:|---:|---:|---:|
-| by index, first gate discard | 45.03 ns | 27.48 ns | 34.23 ns | 37.00 ns | 32.49 ns | 0 B |
-| by index, second gate discard | 240.96 ns | 177.88 ns | 244.03 ns | 137.62 ns | 139.38 ns | 112 B |
-| by index, full processing | 2,603.54 ns | 2,085.69 ns | 3,049.56 ns | 1,772.68 ns | 1,588.96 ns | 592 B |
-| by name, first gate discard | 54.44 ns | 31.45 ns | 39.66 ns | 38.73 ns | 34.15 ns | 0 B |
-| by name, second gate discard | 249.18 ns | 183.95 ns | 247.70 ns | 143.68 ns | 144.55 ns | 112 B |
-| by name, full processing | 2,599.44 ns | 2,063.39 ns | 3,074.59 ns | 1,762.37 ns | 1,556.08 ns | 592 B |
+| Benchmark | arm64 (Neoverse-N2, or model not reported)<br><sub>70 runs</sub> | AMD EPYC 7763<br><sub>30 runs</sub> | arm64 Neoverse-V3<br><sub>18 runs</sub> | AMD EPYC 9V74<br><sub>17 runs</sub> | Intel Xeon 6975P-C<br><sub>15 runs</sub> | AMD EPYC 9V45<br><sub>14 runs</sub> | Intel Xeon Platinum 8573C<br><sub>10 runs</sub> | Allocated |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| by index, first gate discard | 44.92 ns | 34.51 ns | 43.55 ns | 27.49 ns | 37.08 ns | 31.80 ns | 51.52 ns | 0 B |
+| by index, second gate discard | 239.93 ns | 242.76 ns | 208.96 ns | 172.28 ns | 137.87 ns | 118.11 ns | 224.35 ns | 112 B |
+| by index, full processing | 2,585.21 ns | 3,032.84 ns | 2,156.76 ns | 2,045.51 ns | 1,778.17 ns | 1,372.48 ns | 2,732.37 ns | 592 B |
+| by name, first gate discard | 53.67 ns | 37.89 ns | 50.61 ns | 30.48 ns | 38.82 ns | 33.45 ns | 55.19 ns | 0 B |
+| by name, second gate discard | 249.02 ns | 247.48 ns | 218.92 ns | 177.70 ns | 142.37 ns | 122.58 ns | 220.43 ns | 112 B |
+| by name, full processing | 2,594.00 ns | 3,065.32 ns | 2,181.66 ns | 2,033.44 ns | 1,797.93 ns | 1,373.37 ns | 2,734.46 ns | 592 B |
 
 From JCOBridge 2.6.10 `byIndex = true` and `byIndex = false` are practically equivalent: the index is resolved once and used as the key of a hashmap.
